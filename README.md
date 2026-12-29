@@ -11,9 +11,14 @@
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
 
+
+## Purpose and scope
+
 A **OSRM cookbook** — routing engines from OpenStreetMap data. Not yet started in the Docker remainder on Node-1 and Node-3 (port target 5000). Patterns are planned from the design, not yet from verified runs. It is intended for Developers who serve routing queries from their own engine. Validate each pattern against your own data, software versions, and operating environment before adopting it.
 
-## Repository role and status
+Developers who serve routing queries from their own engine.
+
+## Status
 
 **Status:** Active, public — first pattern pass landed. The offline pattern below is runnable; live-tool passes remain planned.
 
@@ -23,10 +28,6 @@ A **OSRM cookbook** — routing engines from OpenStreetMap data. Not yet started
 
 **Standing:** This repository is maintained independently. Automated checks cover only the paths and environments configured in its workflows; they do not establish production readiness or operational certification.
 
-## Who this is for
-
-Developers who serve routing queries from their own engine.
-
 ## Prerequisites
 
 None of the items below are required for the offline pattern; they apply to live-tool passes.
@@ -35,7 +36,19 @@ None of the items below are required for the offline pattern; they apply to live
 - An OSM extract for your region
 - Bash or PowerShell
 
-## Patterns
+## Quickstart
+
+The offline fixture pattern is the runnable entry point. Run it from the repository root:
+
+```bash
+python examples/pattern.py
+```
+
+The bundled fixture path does not require credentials, network calls, or upstream binaries.
+
+## Examples / Patterns
+
+### Patterns
 
 One offline pattern is runnable now. It uses bundled fixture data; no credentials, network calls, or upstream binaries are required.
 
@@ -43,8 +56,7 @@ One offline pattern is runnable now. It uses bundled fixture data; no credential
 |---|---------|----------------------|--------|
 | 01 | `examples/pattern.py` | Summarize an OSRM route fixture into distance, duration, and leg count. | Runnable offline with bundled fixture |
 | 02+ | planned live-tool passes | Documented in the original roadmap notes | Not written |
-
-## Repository layout
+### Repository layout
 
 ```text
 osrm-cookbook/
@@ -54,7 +66,9 @@ osrm-cookbook/
 └── LICENSE
 ```
 
-## Verification
+## Validation
+
+### Offline checks
 
 Run from the repository root:
 
@@ -63,14 +77,42 @@ python examples/pattern.py
 python -m unittest discover -s tests
 ```
 
+## Coordinate reference systems and spatial semantics
+
+This README does not establish one repository-wide CRS/SRID, axis order, or unit convention. Each spatial example must document its input/output CRS, units, axis order, and transformation behavior before use.
+
+## Data provenance and licensing
+
+The offline pattern uses bundled fixture data.
+
 The pattern contains original MIT code only; the upstream tool keeps its own license and is not bundled here.
+
+Review any future live-data source and its terms separately before use.
+
+## Performance and operational limits
+
+No representative performance benchmark, capacity guarantee, or production workload limit is established by this README. Validate memory, storage, network, and dataset-scale requirements in the target environment.
+
+## Security
+
+Do not commit credentials, private datasets, tokens, or sensitive operational configuration. Review authentication, network exposure, and least-privilege settings before using any live-tool or service-backed pattern. This README does not certify production security.
+
+## Relationships
+
+- [pgrouting-cookbook](https://github.com/ZQM-Computing/pgrouting-cookbook) — Shortest path, driving distance, isochrones, turn restrictions
+- [osmnx-cookbook](https://github.com/ZQM-Computing/osmnx-cookbook) — Street networks, routing, and OpenStreetMap graphs in Python
+- [maplibre-cookbook](https://github.com/ZQM-Computing/maplibre-cookbook) — Custom layers, 3D terrain, performance tuning, interactive maps
+
+Related cookbook links are documentation references unless a specific pattern documents and validates a build dependency, runtime dependency, data flow, or deployment relationship.
+
+## Maintenance
+
+Maintained independently by ZQM Computing. The offline fixture path is the current runnable pattern; live-tool passes remain planned.
 
 ## Contributing
 
 A contributing guide lands with the first pattern pass. Report security issues to <zqmcomputing@gmail.com> — please do not open a public issue for those.
 
-## More from this series
+## License
 
-- [pgrouting-cookbook](https://github.com/ZQM-Computing/pgrouting-cookbook) — Shortest path, driving distance, isochrones, turn restrictions
-- [osmnx-cookbook](https://github.com/ZQM-Computing/osmnx-cookbook) — Street networks, routing, and OpenStreetMap graphs in Python
-- [maplibre-cookbook](https://github.com/ZQM-Computing/maplibre-cookbook) — Custom layers, 3D terrain, performance tuning, interactive maps
+MIT — see [LICENSE](LICENSE).
