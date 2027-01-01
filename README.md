@@ -32,6 +32,8 @@ Developers who serve routing queries from their own engine.
 
 See [docs/installation.md](docs/installation.md) for software setup, platform prerequisites, and verification boundaries.
 
+For the extract/profile/serve pipeline, query semantics, and validation guidance, see [docs/routing-workflow.md](docs/routing-workflow.md).
+
 ## Prerequisites
 
 None of the items below are required for the offline pattern; they apply to live-tool passes.
